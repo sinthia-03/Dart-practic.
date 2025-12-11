@@ -1,0 +1,39 @@
+import 'dart:io';
+
+abstract class Employee
+{
+  String name;
+  int id;
+  Employee(this.name,this.id);
+  void clockin()
+  {
+    print('$name , id-$id cloked in  at ${DateTime.now()}');
+  }
+  double calculatessalary();
+}
+class Developer extends Employee
+{
+  double hourlyRate;
+  int hourshow;
+  Developer(String name, int id,this.hourlyRate,this.hourshow):super(name,id);
+  @override
+  double calculatessalary() => hourlyRate * hourshow;
+
+}
+void main()
+{
+  print("Enter name: ");
+  String name = stdin.readLineSync()!;
+  print('Enter ID: ');
+  int  id = int.parse(stdin.readLineSync()!);
+   print("Enter hourlyrate: ");
+   double rate = double.parse(stdin.readLineSync()!);
+   print("Enter workes: ");
+  int hours = int.parse(stdin.readLineSync()!);
+
+  Developer d = Developer(name, id, rate, hours);
+  d.clockin();
+  print("Total salary: ${d.calculatessalary()}");
+
+
+}
